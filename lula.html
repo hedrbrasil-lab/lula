@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lula — Uma vida pelo Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #C81E2C;
+    --red-dark: #7A121C;
+    --green: #0B7A3B;
+    --green-dark: #085C2C;
+    --yellow: #F5C518;
+    --cream: #FBF6EA;
+    --paper: #FFFFFF;
+    --ink: #1B1B1B;
+    --muted: #5B5F6B;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:0.98;
+  }
+
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.75rem;
+    font-weight:600;
+  }
+
+  a{color:inherit;}
+  img{display:block; max-width:100%; height:auto;}
+
+  .star{
+    position:absolute; width:38px; height:38px;
+    background: var(--red);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity:0.95;
+  }
+  .star.yellow{background:var(--yellow);}
+  .star.green{background:var(--green);}
+
+  /* -------- HERO -------- */
+  .hero{
+    position:relative; background: var(--red-dark);
+    padding: 3.2rem 1.5rem 0; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(11,122,59,0.45), transparent 45%),
+      radial-gradient(circle at 5% 90%, rgba(245,197,24,0.25), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{ max-width:1080px; margin:0 auto; position:relative; z-index:2; }
+  .hero-eyebrow{ color:#F3C9CC; margin-bottom:0.8rem; }
+  .hero h1{ color:#fff; font-size:clamp(2.6rem, 9vw, 6rem); }
+  .hero h1 span{ color: var(--yellow); display:block; -webkit-text-stroke:1.5px var(--green); }
+  .hero-sub{ color:#F3E6C9; max-width:40ch; margin-top:1.2rem; font-size:1.05rem; }
+  .hero-photo{
+    margin-top:2.6rem; border-radius:6px; overflow:hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+    border: 4px solid rgba(255,255,255,0.1);
+    aspect-ratio: 16/10; background:#4a0d13;
+  }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; }
+  .hero-caption{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.9rem 0.2rem 2.6rem; color:#E3A9AE; font-size:0.85rem;
+    font-family:'Oswald', sans-serif; letter-spacing:0.04em;
+  }
+
+  /* -------- BIO -------- */
+  .bio{ max-width:900px; margin:0 auto; padding: 3.4rem 1.5rem 2rem; }
+  .bio .kicker{
+    display:inline-block; background: var(--red); color:#fff;
+    font-family:'Anton', sans-serif; text-transform:uppercase;
+    padding:0.35rem 1rem; font-size:1.6rem; transform: skewX(-6deg); margin-bottom:1.6rem;
+  }
+  .bio p{ color:#2C2C2C; font-size:1.05rem; margin-bottom:1.1rem; max-width:70ch; }
+  .bio p:first-of-type::first-letter{
+    font-family:'Anton', sans-serif; font-size:3.2rem; float:left;
+    line-height:0.8; padding-right:0.5rem; color: var(--red);
+  }
+
+  /* -------- SECTIONS -------- */
+  .section{ max-width:1080px; margin:0 auto; padding: 3rem 1.5rem; }
+  .section-head{ display:flex; align-items:baseline; gap:0.9rem; margin-bottom:0.6rem; flex-wrap:wrap; }
+  .section-head .tag{
+    background: var(--red); color:#fff; font-family:'Anton'; text-transform:uppercase;
+    padding:0.25rem 0.7rem; font-size:1rem;
+  }
+  .section-head h2{ color: var(--green-dark); font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .section-intro{ color: var(--muted); max-width:75ch; margin-bottom:2.2rem; font-size:1.02rem; }
+
+  .role-label{
+    font-family:'Oswald', sans-serif; background: var(--green); color:#fff;
+    display:inline-block; padding:0.55rem 1.1rem; font-weight:600;
+    letter-spacing:0.03em; text-transform:uppercase; font-size:0.92rem;
+    margin: 2.2rem 0 1.1rem;
+    clip-path: polygon(0 0, 100% 0, 97% 100%, 0% 100%);
+  }
+  .role-label:first-of-type{ margin-top:0; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.1rem; }
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr;} }
+
+  .card{
+    position:relative; border-radius:4px; overflow:hidden;
+    background: var(--red); color:#fff; display:flex; flex-direction:column;
+  }
+  .card.green{background:var(--green);}
+  .card.light{ background:var(--paper); color:var(--ink); border:1px solid #E9DFAE;}
+  .card.yellow{ background: var(--yellow); color: var(--ink); }
+
+  .card-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0.85rem 1.1rem; font-family:'Oswald', sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.02em; font-size:1rem;
+  }
+  .card.light .card-head{ background:#F3ECC9; color:var(--green-dark); }
+  .card.yellow .card-head{ background:rgba(0,0,0,0.08); }
+  .check{
+    width:22px; height:22px; flex:0 0 auto; border-radius:50%;
+    border:2px solid currentColor; display:flex; align-items:center; justify-content:center;
+  }
+  .check svg{width:12px; height:12px;}
+
+  .card-body{ padding:0 1.1rem 1.1rem; font-size:0.96rem; }
+  .card.light .card-body, .card.yellow .card-body{ padding:0.9rem 1.1rem 1.1rem; }
+
+  .card-photo{
+    border-radius:4px; overflow:hidden; border:1px solid #E9DFAE;
+    background:#efe6c4; aspect-ratio: 4/3;
+  }
+  .card-photo img{ width:100%; height:100%; object-fit:cover; }
+
+  .pair{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.1rem; align-items:stretch;
+  }
+  @media (max-width:720px){ .pair{grid-template-columns:1fr;} }
+  .pair .card, .pair .card-photo{ min-height:220px; }
+  .pair.reverse{ direction:rtl; }
+  .pair.reverse > *{ direction:ltr; }
+
+  /* -------- STAT BAND -------- */
+  .stats{
+    background: var(--green-dark); color:#fff; padding: 3rem 1.5rem;
+    margin-top:1rem; position:relative; overflow:hidden;
+  }
+  .stats::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 90% 20%, rgba(200,30,44,0.35), transparent 45%);
+    pointer-events:none;
+  }
+  .stats-inner{ max-width:1080px; margin:0 auto; position:relative; z-index:2; }
+  .stats h3{ color:#fff; font-size:1.6rem; margin-bottom:0.4rem; }
+  .stats .eyebrow{ color:var(--yellow); margin-bottom:0.6rem; display:block; }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; margin-top:1.8rem;
+  }
+  @media (max-width:860px){ .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat{ border-left:3px solid var(--yellow); padding-left:0.9rem; }
+  .stat .num{ font-family:'Anton'; font-size:2.1rem; display:block; line-height:1; }
+  .stat .label{ font-family:'Oswald'; font-size:0.85rem; color:#BFE0CC; margin-top:0.3rem; }
+
+  /* -------- FEATURE PHOTO BAND -------- */
+  .feature{
+    display:grid; grid-template-columns:1.4fr 1fr;
+    background: var(--red-dark); color:#fff; margin-top:1rem;
+  }
+  @media (max-width:720px){ .feature{grid-template-columns:1fr;} }
+  .feature-text{ padding:2.4rem 2.2rem; }
+  .feature-text .eyebrow{ color:var(--yellow); }
+  .feature-text p{ font-size:1.05rem; margin:0.8rem 0; max-width:52ch; }
+  .feature-photo{ background:#4a0d13; min-height:220px; }
+  .feature-photo img{ width:100%; height:100%; object-fit:cover; display:block; min-height:220px; }
+
+  /* -------- FOOTER -------- */
+  footer{
+    background: var(--green-dark); color:#fff; padding:3rem 1.5rem 2.5rem;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  footer h2{ color:#fff; font-size:clamp(1.8rem,5vw,2.8rem); margin-bottom:0.4rem; }
+  footer .tagline{
+    font-family:'Oswald'; text-transform:uppercase; letter-spacing:0.15em;
+    color:var(--yellow); font-weight:600; margin-bottom:1.6rem;
+  }
+  footer .brand{
+    display:flex; align-items:center; justify-content:center; gap:0.6rem;
+    font-family:'Anton'; font-size:2rem; text-transform:uppercase;
+  }
+  footer .brand .star{ position:static; width:22px; height:22px; }
+  footer p.small{ color:#9FCBAE; font-size:0.8rem; margin-top:2rem; font-family:'Oswald'; letter-spacing:0.05em; }
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="star" style="top:1.2rem; right:8%;"></span>
+  <span class="star" style="bottom:3rem; left:4%; transform:scale(1.4);"></span>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">CONHEÇA</p>
+    <h1>Lula<span>Presidente do Brasil</span></h1>
+    <p class="hero-sub">Metalúrgico, sindicalista, fundador do Partido dos Trabalhadores e o único presidente eleito três vezes por voto direto na história do Brasil.</p>
+    <div class="hero-photo">
+      <img src="hero_lula.jpeg" alt="Presidente Lula em evento oficial">
+    </div>
+    <div class="hero-caption">
+      <span>Luiz Inácio Lula da Silva</span>
+      <span>Presidente da República · 2003–2010 · 2023–atual</span>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio">
+  <span class="kicker">Quem é Lula</span>
+  <p>Luiz Inácio Lula da Silva nasceu em 27 de outubro de 1945, em Caetés, no interior de Garanhuns, Pernambuco, o sétimo de oito filhos de Aristides Inácio da Silva e Eurídice Ferreira de Mello, Dona Lindu. Ainda criança, migrou com a família para o litoral de São Paulo em uma viagem de 13 dias num caminhão "pau de arara", fugindo da seca. Começou a trabalhar aos 12 anos, foi engraxate, office-boy e, aos 14, tornou-se metalúrgico.</p>
+  <p>Eleito presidente do Sindicato dos Metalúrgicos de São Bernardo do Campo e Diadema em 1975, liderou as grandes greves do ABC paulista contra a ditadura militar entre 1978 e 1980, período em que foi preso por um mês. Em 10 de fevereiro de 1980, ajudou a fundar o Partido dos Trabalhadores (PT), e em 1983 participou da criação da Central Única dos Trabalhadores (CUT). Foi uma das principais lideranças do movimento Diretas Já, em 1984, e em 1986 foi eleito deputado federal constituinte mais votado do país.</p>
+  <p>Depois de perder as eleições presidenciais em 1989, 1994 e 1998, foi eleito presidente do Brasil em 2002 e reeleito em 2006. Preso em 2018 durante a Operação Lava Jato, teve suas condenações anuladas pelo Supremo Tribunal Federal em 2021 por parcialidade do processo. Livre para concorrer novamente, venceu as eleições de 2022 e tomou posse em 1º de janeiro de 2023 para seu terceiro mandato, tornando-se o presidente mais velho a assumir o cargo e o primeiro a derrotar um presidente em exercício e a ser eleito para um terceiro mandato.</p>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="section">
+  <div class="section-head">
+    <span class="tag">Uma vida</span>
+    <h2>de luta: da fábrica à Presidência</h2>
+  </div>
+  <p class="section-intro">Antes da política, Lula construiu sua história no chão de fábrica. É dessa trajetória — de operário a líder sindical, de fundador de partido a estadista — que nasce boa parte do compromisso que marcou seus governos.</p>
+
+  <div class="pair">
+    <div class="card">
+      <div class="card-head">Metalúrgico e Líder Sindical <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Começou a trabalhar aos 12 anos e se tornou metalúrgico aos 14. Eleito presidente do Sindicato dos Metalúrgicos de São Bernardo do Campo e Diadema em 1975, liderou as greves de 1978 a 1980, que mobilizaram centenas de milhares de trabalhadores contra a ditadura militar e por melhores salários e condições de trabalho.</div>
+    </div>
+    <div class="card-photo"><img src="lula_metalurgico.jpg" alt="Lula discursando para metalúrgicos no ABC paulista"></div>
+  </div>
+
+  <div class="pair reverse">
+    <div class="card-photo"><img src="lula_diretas_ja.jpeg" alt="Lula em ato das Diretas Já ou na fundação do PT"></div>
+    <div class="card green">
+      <div class="card-head">Fundador do PT <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Em 10 de fevereiro de 1980, ao lado de sindicalistas, intelectuais e lideranças populares, fundou o Partido dos Trabalhadores. Três anos depois, ajudou a criar a CUT. Foi uma das principais vozes do movimento Diretas Já em 1984 e, em 1986, elegeu-se o deputado federal constituinte mais votado do Brasil.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIMEIROS MANDATOS -->
+<section class="section">
+  <div class="section-head">
+    <span class="tag">2003–2010</span>
+    <h2>Um Brasil que venceu a fome</h2>
+  </div>
+  <p class="section-intro">Eleito em 2002 e reeleito em 2006 com a maior votação da história do país até então, Lula governou um período marcado por crescimento econômico, redução da pobreza e programas sociais que se tornaram referência mundial. Deixou o cargo em 2011 com um dos maiores índices de aprovação já registrados por um presidente brasileiro.</p>
+
+  <div class="role-label">Combate à fome e à pobreza</div>
+  <div class="pair">
+    <div class="card">
+      <div class="card-head">Bolsa Família <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Criado em 2003 unificando programas sociais anteriores, o Bolsa Família se tornou o maior programa de transferência de renda do país, tirando milhões de famílias da extrema pobreza e condicionando o benefício à manutenção das crianças na escola e à vacinação em dia. Chegou a beneficiar mais de 14 milhões de famílias.</div>
+    </div>
+    <div class="card-photo"><img src="bolsa_familia.jpeg" alt="Família recebendo o cartão do Bolsa Família"></div>
+  </div>
+
+  <div class="role-label">Moradia e infraestrutura</div>
+  <div class="pair reverse">
+    <div class="card-photo"><img src="minha_casa_minha_vida.jpeg" alt="Entrega de conjunto habitacional do Minha Casa, Minha Vida"></div>
+    <div class="card green">
+      <div class="card-head">Minha Casa, Minha Vida <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Um dos maiores programas habitacionais do mundo, já entregou mais de 8,4 milhões de moradias em todo o país, facilitando o acesso à casa própria para famílias de baixa e média renda e movimentando a construção civil e a geração de empregos.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card light">
+      <div class="card-head">PAC <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">O Programa de Aceleração do Crescimento, lançado em 2007, destinou bilhões em investimentos para rodovias, portos, saneamento, energia e habitação, impulsionando a infraestrutura do país.</div>
+    </div>
+    <div class="card yellow">
+      <div class="card-head">Luz para Todos <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Lançado em 2003 para universalizar o acesso à energia elétrica em áreas rurais e isoladas, o programa já levou luz a mais de 17 milhões de brasileiros que viviam sem eletricidade.</div>
+    </div>
+  </div>
+  <div class="card-photo" style="max-width:100%; margin-bottom:1.1rem;"><img src="pac_obras.jpg" alt="Obra de infraestrutura do Programa de Aceleração do Crescimento"></div>
+</section>
+
+<!-- TERCEIRO MANDATO -->
+<section class="section">
+  <div class="section-head">
+    <span class="tag">2023–atual</span>
+    <h2>Reconstrução e novas conquistas</h2>
+  </div>
+  <p class="section-intro">De volta à Presidência em 2023, Lula retomou programas sociais desmontados nos anos anteriores e lançou novas iniciativas voltadas à educação, à saúde e à retomada dos investimentos públicos, enquanto o Brasil recuperava protagonismo no cenário internacional.</p>
+
+  <div class="pair">
+    <div class="card green">
+      <div class="card-head">Novo PAC <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Relançado em agosto de 2023 com investimento previsto de R$ 1,7 trilhão, o Novo PAC já viabilizou milhares de obras e entregas em saneamento, saúde, educação, mobilidade e habitação em todo o país, em parceria com estados e municípios.</div>
+    </div>
+    <div class="card-photo"><img src="lula_terceiro_mandato.jpg" alt="Lula em cerimônia de anúncio de obras do Novo PAC"></div>
+  </div>
+
+  <div class="role-label">Educação</div>
+  <div class="pair reverse">
+    <div class="card-photo"><img src="pe_de_meia.jpg" alt="Estudantes de ensino médio em sala de aula"></div>
+    <div class="card">
+      <div class="card-head">Pé-de-Meia <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Sancionado em janeiro de 2024, o programa funciona como uma poupança educacional para estudantes de baixa renda do ensino médio, incentivando a permanência na escola com incentivos que podem chegar a R$ 9.200 até a conclusão dos estudos.</div>
+    </div>
+  </div>
+
+  <div class="role-label">Saúde</div>
+  <div class="grid2">
+    <div class="card light">
+      <div class="card-head">Mais Médicos e Farmácia Popular <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Relançados em 2023, ampliaram o atendimento médico em regiões remotas e a distribuição gratuita de medicamentos, reforçando o compromisso com a universalização do SUS.</div>
+    </div>
+    <div class="card green">
+      <div class="card-head">Agora Tem Especialistas <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">Iniciativa que amplia parcerias com hospitais para reduzir as filas de consultas, exames e cirurgias especializadas pelo SUS em todo o país.</div>
+    </div>
+  </div>
+  <div class="card-photo" style="max-width:100%; margin-bottom:1.1rem;"><img src="mais_medicos.jpg" alt="Médico atendendo paciente em posto de saúde"></div>
+
+  <div class="role-label">O Brasil no mundo</div>
+  <div class="pair">
+    <div class="card">
+      <div class="card-head">Protagonismo internacional <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span></div>
+      <div class="card-body">O Brasil voltou ao topo das economias mundiais, com reuniões junto a dezenas de chefes de Estado, abertura de novos mercados para o agronegócio e a sede da Cúpula do BRICS e da COP30 em 2025.</div>
+    </div>
+    <div class="card-photo"><img src="lula_mundo.jpeg" alt="Lula em cúpula ou evento internacional"></div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="stats">
+  <div class="stats-inner">
+    <span class="eyebrow">O Brasil hoje</span>
+    <h3>Números do terceiro mandato</h3>
+    <div class="stats-grid">
+      <div class="stat"><span class="num">6,6%</span><span class="label">Menor taxa de desemprego em 12 anos (2024)</span></div>
+      <div class="stat"><span class="num">3,2 mi</span><span class="label">Empregos formais gerados desde 2023</span></div>
+      <div class="stat"><span class="num">10 mi</span><span class="label">Pessoas já isentas do Imposto de Renda</span></div>
+      <div class="stat"><span class="num">-46%</span><span class="label">Redução do desmatamento na Amazônia (2024 vs. 2022)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="feature">
+  <div class="feature-text">
+    <span class="eyebrow">Do lado do povo brasileiro</span>
+    <p>Com uma trajetória que começou no chão de fábrica, Lula segue guiado pelo compromisso de reduzir desigualdades, ampliar oportunidades e devolver ao Brasil um lugar de protagonismo no mundo.</p>
+  </div>
+  <div class="feature-photo"><img src="lula_retrato.jpeg" alt="Retrato do presidente Lula"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="star" style="top:1.5rem; left:6%;"></span>
+  <span class="star" style="bottom:2rem; right:8%; transform:scale(1.3);"></span>
+  <p class="tagline">Do lado do povo brasileiro</p>
+  <div class="brand"><span class="star"></span> Lula</div>
+  <p class="small">Conteúdo informativo sobre a trajetória e os programas de governo do Presidente Lula</p>
+</footer>
+
+</body>
+</html>
